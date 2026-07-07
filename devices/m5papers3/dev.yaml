@@ -1,0 +1,17 @@
+# =============================================================================
+# DEV CONFIG - Local development entry point (M5Stack PaperS3)
+# Flash with: esphome run dev.yaml
+# =============================================================================
+
+substitutions:
+  name: "m5papers3-dev"
+  friendly_name: "M5PaperS3 Dev"
+  espcontrol_component_url: "../.."
+  espcontrol_component_ref: "HEAD"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+packages:
+  espcontrol: !include packages.yaml

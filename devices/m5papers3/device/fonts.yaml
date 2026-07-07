@@ -1,0 +1,91 @@
+# =============================================================================
+# FONTS (DEVICE OVERRIDE) - Font variants for the 540×960 e-paper display
+# =============================================================================
+# The M5PaperS3's 540 px-wide portrait panel is close in width to the
+# 480 px S3 square device, so the same 44 px icon and digit sizes are reused.
+# bpp: 4 is kept for smooth antialiasing even though the display is greyscale;
+# M5GFX maps the 4-bit alpha channel to the ED047TC1's 16-level grey scale.
+# =============================================================================
+
+font:
+  # Main page icons (44 px — same as the 480×480 S3 reference)
+  - file: 'https://github.com/Templarian/MaterialDesign-Webfont/raw/v7.4.47/fonts/materialdesignicons-webfont.ttf'
+    id: font_mdi_44_icons
+    size: 44
+    bpp: 4
+    glyphs: !include ../../../common/assets/icon_glyphs.yaml
+
+  # Climate card icons (25 % smaller than main page icons)
+  - file: 'https://github.com/Templarian/MaterialDesign-Webfont/raw/v7.4.47/fonts/materialdesignicons-webfont.ttf'
+    id: font_mdi_33_icons
+    size: 33
+    bpp: 4
+    glyphs: !include ../../../common/assets/icon_glyphs.yaml
+
+  # Climate modal option text
+  - file: "gfonts://Roboto"
+    id: font_roboto_regular_18_text
+    size: 18
+    bpp: 4
+    glyphs: !include ../../../common/assets/text_glyphs.yaml
+    extras:
+      - file: "gfonts://Heebo"
+        glyphs: !include ../../../common/assets/hebrew_glyphs.yaml
+
+  # Sensor value numbers (44 px)
+  - file: "gfonts://Roboto@Light"
+    id: font_roboto_light_44_digits
+    size: 44
+    bpp: 4
+    glyphs:
+      - "0123456789.-°/%"
+      - ":"
+
+  # Large-card sensor values (2.5× the regular sensor font)
+  - file: "gfonts://Roboto@Thin"
+    id: font_roboto_thin_110_digits
+    size: 110
+    bpp: 4
+    glyphs:
+      - "0123456789.-°/%"
+      - ":"
+
+  # Media now-playing titles / setup screen body text
+  - file: "gfonts://Roboto@Light"
+    id: font_roboto_light_34_text
+    size: 34
+    bpp: 4
+    glyphs: !include ../../../common/assets/text_glyphs.yaml
+    extras:
+      - file: "gfonts://Heebo@Light"
+        glyphs: !include ../../../common/assets/hebrew_glyphs.yaml
+
+  # Volume / climate modal large number
+  - file: "gfonts://Roboto@Thin"
+    id: font_roboto_thin_110_text
+    size: 110
+    bpp: 4
+    glyphs: !include ../../../common/assets/text_glyphs.yaml
+    extras:
+      - file: "gfonts://Heebo@Light"
+        glyphs: !include ../../../common/assets/hebrew_glyphs.yaml
+
+  # Volume label line below the large number
+  - file: "gfonts://Roboto"
+    id: font_roboto_regular_22_basic
+    size: 22
+    bpp: 4
+
+  # Top bar network / WiFi status icon
+  - file: 'https://github.com/Templarian/MaterialDesign-Webfont/raw/v7.4.47/fonts/materialdesignicons-webfont.ttf'
+    id: font_mdi_19_network
+    size: 19
+    bpp: 4
+    glyphs: !include ../../../common/assets/network_status_glyphs.yaml
+
+  # Subpage chevron marker
+  - file: 'https://github.com/Templarian/MaterialDesign-Webfont/raw/v7.4.47/fonts/materialdesignicons-webfont.ttf'
+    id: font_mdi_23_subpage
+    size: 23
+    bpp: 4
+    glyphs: !include ../../../common/assets/network_status_glyphs.yaml
