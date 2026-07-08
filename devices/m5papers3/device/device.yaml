@@ -1,0 +1,163 @@
+# =============================================================================
+# DEVICE - M5Stack PaperS3 hardware definition
+# =============================================================================
+# Pin assignments and platform config for the M5Stack PaperS3.
+# Display: ED047TC1 4.7" e-paper (540×960, 16-level greyscale)
+# Touch:   GT911 capacitive touchscreen
+# SoC:     ESP32-S3, 16 MB flash, 8 MB octal PSRAM
+#
+# All display and touch pins are managed by M5Unified — no explicit GPIO
+# declarations are needed here. M5Unified auto-detects the PaperS3 hardware
+# and initialises the ED047TC1 parallel bus, power management (AXP2101),
+# RTC (BM8563), and GT911 touch controller.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# ESP32-S3 platform (Arduino framework — required for M5Unified)
+# ---------------------------------------------------------------------------
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: arduino
+  variant: esp32s3
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+# ---------------------------------------------------------------------------
+# External components
+# ---------------------------------------------------------------------------
+# type: local resolves relative to the CWD where esphome is invoked
+# (devices/m5papers3/), so ../../components reaches the repo-root components/.
+# Run: esphome compile dev.yaml from devices/m5papers3/
+external_components:
+  - source:
+      type: local
+      path: ../../components
+    components: [espcontrol, web_server_idf, m5papers3, m5papers3_touch]
+
+espcontrol:
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  platformio_options:
+    build_flags:
+      - "-DESPCONTROL_DISABLE_TODO=1"
+      - "-DESPCONTROL_MAX_GRID_SLOTS=6"
+      # M5Unified auto-detects the PaperS3; suppress its serial banner on boot.
+      - "-DARDUINO_USB_CDC_ON_BOOT=1"
+    board_build.arduino.memory_type: qio_opi
+  on_boot:
+    # Power-hold: keep the M5PaperS3 on while firmware is running.
+    # GPIO44 is the PWR_HOLD pin; pulling it high prevents auto-shutdown.
+    - priority: 800
+      then:
+        - lambda: |-
+            pinMode(44, OUTPUT);
+            digitalWrite(44, HIGH);
+    - priority: -100
+      then:
+        - lambda: 'id(screen_rotation_ready) = true;'
+
+# ---------------------------------------------------------------------------
+# OTA
+# ---------------------------------------------------------------------------
+ota:
+  - platform: esphome
+
+# ---------------------------------------------------------------------------
+# Shared infrastructure (API, logging, web server, restart button)
+# ---------------------------------------------------------------------------
+packages:
+  core_infra: !include ../../../common/device/core_infra.yaml
+
+logger:
+
+# ---------------------------------------------------------------------------
+# M5PaperS3 display (ED047TC1 e-paper via M5Unified/M5GFX)
+# ---------------------------------------------------------------------------
+display:
+  - platform: m5papers3
+    id: my_display
+    full_update_every: 30
+    rotation: 0
+    update_interval: never
+    auto_clear_enabled: false
+
+# ---------------------------------------------------------------------------
+# GT911 capacitive touchscreen (via M5Unified)
+# ---------------------------------------------------------------------------
+touchscreen:
+  - platform: m5papers3_touch
+    id: my_touchscreen
+    display: my_display
+    update_interval: 20ms
+    on_touch:
+      - script.execute: screensaver_wake
+
+# ---------------------------------------------------------------------------
+# LVGL (display binding — e-paper, so no auto-refresh)
+# ---------------------------------------------------------------------------
+lvgl:
+  id: main_lvgl
+  setup_priority: 100
+  displays: my_display
+  touchscreens: my_touchscreen
+  # 16-bit RGB565: M5GFX converts to greyscale for the ED047TC1 pipeline.
+  color_depth: 16
+  # 25 % of frame buffer fits in PSRAM without pressure on the heap.
+  buffer_size: 25%
+  rotation: 0
+
+globals:
+  - id: screen_rotation_ready
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+# ---------------------------------------------------------------------------
+# Backlight stub (e-paper has no PWM backlight; screensaver logic still runs)
+# ---------------------------------------------------------------------------
+output:
+  - platform: template
+    id: gpio_backlight_pwm
+    type: float
+    write_action:
+      - lambda: return;
+
+light:
+  - platform: monochromatic
+    output: gpio_backlight_pwm
+    id: display_backlight
+    restore_mode: RESTORE_DEFAULT_ON
+    default_transition_length: 0s
+    gamma_correct: 1.0
+    on_turn_on:
+      then:
+        - if:
+            condition:
+              lambda: |-
+                return id(screen_schedule_asleep) ||
+                       (id(schedule_enabled).state && !panel_time_or_fallback(id(panel_time).now(), id(homeassistant_time).now()).is_valid());
+            then:
+              - script.execute: backlight_force_display_off
+            else:
+              - if:
+                  condition:
+                    lambda: 'return id(screensaver_display_off_active);'
+                  then:
+                    - script.execute: screensaver_wake
+    on_turn_off:
+      then:
+        - if:
+            condition:
+              lambda: |-
+                return !id(display_asleep) &&
+                       !id(screen_schedule_asleep) &&
+                       !id(screensaver_display_off_active) &&
+                       !id(screensaver_dimmed_active);
+            then:
+              - script.execute: screen_schedule_manual_sleep

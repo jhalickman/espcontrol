@@ -760,6 +760,113 @@
           "apiNavigateAction": false
         }
       }
+    },
+    "m5papers3": {
+      "slots": 6,
+      "public": {
+        "name": "M5Stack PaperS3",
+        "screenSize": "4.7 inches",
+        "resolution": "540 x 960",
+        "orientation": "Portrait",
+        "docsPath": "/screens/m5papers3"
+      },
+      "layout": {
+        "cols": 2,
+        "rows": 3,
+        "firmwareGrid": "3x2"
+      },
+      "web": {
+        "dragMode": "swap",
+        "dragAnimation": true,
+        "screen": {
+          "width": "47%",
+          "aspect": "540/960"
+        },
+        "topbar": {
+          "height": 6.0,
+          "padding": "1.1cqw 0.55cqw 0.55cqw",
+          "fontSize": 4.2
+        },
+        "grid": {
+          "top": 8.0,
+          "compactTop": 1.4,
+          "left": 1.4,
+          "right": 1.4,
+          "bottom": 1.4,
+          "gap": 1.95,
+          "fr": "1fr"
+        },
+        "btn": {
+          "radius": 1.1,
+          "padding": 2.55,
+          "iconSize": 13,
+          "labelSize": 5.1,
+          "labelLines": 2,
+          "labelLinesDouble": 3
+        },
+        "emptyCell": {
+          "radius": 1.1
+        },
+        "sensorBadge": {
+          "top": 1.4,
+          "right": 1.4,
+          "fontSize": 3.0
+        },
+        "subpageBadge": {
+          "bottom": 1.4,
+          "right": 1.4,
+          "fontSize": 3.75
+        }
+      },
+      "firmware": {
+        "build": {
+          "chip": "ESP32-S3"
+        },
+        "fonts": {
+          "icon": "font_mdi_44_icons",
+          "sensor": "font_roboto_light_44_digits",
+          "largeSensor": "font_roboto_thin_110_digits",
+          "mediaTitle": "font_roboto_light_34_text",
+          "volumeNumber": "font_roboto_thin_110_text",
+          "volumeLabel": "font_roboto_regular_22_basic",
+          "climateCardIcon": "font_mdi_33_icons",
+          "subpageChevron": "font_mdi_23_subpage",
+          "climateOptionTitle": "font_roboto_regular_18_text",
+          "climateOptionValue": "font_roboto_regular_18_text"
+        },
+        "display": {
+          "wrapTallLabels": true
+        },
+        "package": {
+          "firmwareVersion": "dev-m5papers3-20260707",
+          "substitutions": {
+            "screen_width": "\"540\"",
+            "screen_height": "\"960\"",
+            "content_width": "\"440\"",
+            "setup_icon_font_id": "font_mdi_44_icons",
+            "setup_title_font_id": "font_roboto_light_34_text",
+            "setup_body_font_id": "font_roboto_regular_22_text",
+            "setup_pad_row": "\"20\"",
+            "setup_loading_pad_row": "\"40\"",
+            "setup_action_button_width": "\"200\"",
+            "setup_action_button_height": "\"56\"",
+            "setup_action_button_radius": "\"12\"",
+            "icon_font": "font_mdi_44_icons",
+            "subpage_chevron_font": "font_mdi_23_subpage",
+            "label_font": "font_roboto_regular_22_text",
+            "media_title_font": "font_roboto_light_34_text",
+            "unit_font": "font_roboto_regular_22_text",
+            "sensor_value_font": "font_roboto_light_44_digits",
+            "padding": "14px",
+            "radius": "8px",
+            "main_page_pad_top": "\"38\"",
+            "main_page_compact_pad_top": "\"4\"",
+            "clock_font_size": "\"180\"",
+            "clock_cx": "\"270\"",
+            "clock_cy": "\"480\""
+          }
+        }
+      }
     }
   }
 }
