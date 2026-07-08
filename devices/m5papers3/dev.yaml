@@ -6,8 +6,6 @@
 substitutions:
   name: "m5papers3-dev"
   friendly_name: "M5PaperS3 Dev"
-  espcontrol_component_url: "../.."
-  espcontrol_component_ref: "HEAD"
 
 wifi:
   ssid: !secret wifi_ssid

@@ -12,10 +12,6 @@
 # RTC (BM8563), and GT911 touch controller.
 # =============================================================================
 
-substitutions:
-  espcontrol_component_url: "https://github.com/jhalickman/espcontrol"
-  espcontrol_component_ref: "claude/codebase-walkthrough-8p8iG"
-
 # ---------------------------------------------------------------------------
 # ESP32-S3 platform (Arduino framework — required for M5Unified)
 # ---------------------------------------------------------------------------
@@ -33,14 +29,15 @@ psram:
 # ---------------------------------------------------------------------------
 # External components
 # ---------------------------------------------------------------------------
+# type: local resolves relative to this file's location (device/device.yaml),
+# so ../../../components reaches the repo-root components/ directory.
+# This works for both local dev (esphome run dev.yaml) and when ESPHome pulls
+# this file as part of a remote package from GitHub.
 external_components:
   - source:
-      type: git
-      url: ${espcontrol_component_url}
-      ref: ${espcontrol_component_ref}
-      path: components
+      type: local
+      path: ../../../components
     components: [espcontrol, web_server_idf, m5papers3, m5papers3_touch]
-    refresh: 1s
 
 espcontrol:
 
